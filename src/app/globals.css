@@ -1,26 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #0C0A09;
+  --color-foreground: #F5F0EB;
+  --color-muted: #7A7067;
+  --color-accent: #D4A056;
+  --color-accent-dim: #B8893E;
+  --color-card: #1A1714;
+  --color-card-hover: #231F1A;
+  --color-border: #2A2520;
+  --color-warm-black: #0C0A09;
+  --color-ember: #D4A056;
+  --color-clay: #7A7067;
+  --color-sand: #F5F0EB;
+  --color-earth: #3D352D;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #0C0A09;
+  color: #F5F0EB;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+::selection {
+  background: #D4A056;
+  color: #0C0A09;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Scrollbar                                                          */
+/* ------------------------------------------------------------------ */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0C0A09;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2520;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3D352D;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Noise / grain texture overlay                                      */
+/* ------------------------------------------------------------------ */
+.noise-overlay::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------ */
+/*  Warm glow divider                                                  */
+/* ------------------------------------------------------------------ */
+.glow-line {
+  background: linear-gradient(90deg, transparent, #D4A056, transparent);
+  height: 1px;
+  opacity: 0.2;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Card hover warmth                                                  */
+/* ------------------------------------------------------------------ */
+.card-glow {
+  position: relative;
+}
+
+.card-glow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(212, 160, 86, 0.06), transparent, rgba(212, 160, 86, 0.03));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: -1;
+}
+
+.card-glow:hover::after {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Image zoom                                                         */
+/* ------------------------------------------------------------------ */
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img,
+.img-zoom > div {
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.img-zoom:hover img,
+.img-zoom:hover > div {
+  transform: scale(1.04);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Social icon (warm border style)                                    */
+/* ------------------------------------------------------------------ */
+.social-icon {
+  transition: all 0.3s ease;
+  border: 1px solid #2A2520;
+  color: #7A7067;
+}
+
+.social-icon:hover {
+  border-color: #D4A056;
+  color: #D4A056;
+  transform: translateY(-2px);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Section divider                                                    */
+/* ------------------------------------------------------------------ */
+.section-divider {
+  border-top: 1px solid #1A1714;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Warm ambient background glow                                       */
+/* ------------------------------------------------------------------ */
+.ambient-glow {
+  position: relative;
+}
+
+.ambient-glow::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60vw;
+  height: 50vh;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(212, 160, 86, 0.03) 0%, transparent 70%);
+  pointer-events: none;
 }
